@@ -1,0 +1,95 @@
+{
+  "id": "ai-exam-schedule-manager",
+  "title": "AI Exam Schedule Manager",
+  "description": "공공기관 및 자격시험 운영기관에 분산되어 있는 시험 일정과 상세 정보를 하나의 플랫폼으로 통합하는 시험 정보 관리 서비스입니다. 시험 일정, 응시 조건, 시험 과목, 합격 기준, 공식 홈페이지 링크를 제공하며 AI 기반 자연어 검색과 시험 정보 요약 기능을 활용하여 사용자가 원하는 시험 정보를 빠르게 찾을 수 있도록 지원합니다.",
+  "tags": [
+    "Search Engine",
+    "NLP",
+    "Embedding Search",
+    "Information Retrieval",
+    "Data Crawling",
+    "LLM",
+    "Recommendation System"
+  ],
+  "problem": "자격증 및 공공기관 시험 정보가 여러 기관 홈페이지에 분산되어 있어 사용자가 직접 여러 사이트를 방문해야 하며, 시험 일정과 응시 조건 같은 필요한 정보를 찾고 비교하는 과정이 어렵습니다.",
+  "solution": "여러 시험 기관의 데이터를 수집하여 통합 데이터베이스를 구축하고, 검색 기능과 AI 기능을 활용하여 시험 정보 조회부터 공식 접수 사이트 연결까지 제공하는 서비스를 개발합니다.",
+  "features": [
+    "공공기관 및 자격시험 일정 통합 검색",
+    "시험별 상세 정보 제공",
+    "시험 접수 및 공식 홈페이지 연결",
+    "시험 분야 및 조건별 필터링",
+    "시험 정보 데이터 관리"
+  ],
+  "ai_features": [
+    {
+      "name": "AI Natural Language Search",
+      "description": "사용자가 정확한 시험명을 몰라도 자연어 질문을 통해 원하는 시험 정보를 검색할 수 있도록 지원합니다.",
+      "example": "데이터 개발자가 준비하면 좋은 자격증 알려줘",
+      "technology": [
+        "NLP",
+        "Embedding Search",
+        "Semantic Search"
+      ]
+    },
+    {
+      "name": "AI Exam Information Summary",
+      "description": "긴 시험 공고와 안내 문서를 분석하여 접수 기간, 시험 일정, 응시 조건, 시험 과목 등 핵심 정보를 요약합니다.",
+      "technology": [
+        "LLM",
+        "Document Processing",
+        "Summarization"
+      ]
+    },
+    {
+      "name": "AI Exam Recommendation",
+      "description": "사용자의 목표 직무와 관심 분야를 분석하여 적합한 시험과 자격증을 추천합니다.",
+      "technology": [
+        "Recommendation System",
+        "LLM Reasoning"
+      ]
+    }
+  ],
+  "data_pipeline": {
+    "data_source": [
+      "공공기관 시험 홈페이지",
+      "자격증 운영기관 API",
+      "공공 데이터"
+    ],
+    "processing": [
+      "데이터 수집",
+      "시험 정보 정제",
+      "날짜 형식 통일",
+      "중복 데이터 제거",
+      "카테고리 분류"
+    ],
+    "storage": [
+      "PostgreSQL"
+    ]
+  },
+  "database": [
+    "exam",
+    "exam_schedule",
+    "exam_category",
+    "official_link"
+  ],
+  "technology_stack": {
+    "frontend": [
+      "React",
+      "TypeScript"
+    ],
+    "backend": [
+      "FastAPI",
+      "Python"
+    ],
+    "database": [
+      "PostgreSQL"
+    ],
+    "ai": [
+      "GPT API",
+      "Qwen",
+      "Embedding Model"
+    ]
+  },
+  "expected_effect": "사용자는 여러 시험 기관 사이트를 직접 확인하지 않고 하나의 플랫폼에서 시험 일정과 상세 정보를 확인하며, AI 기반 검색과 요약 기능을 통해 필요한 정보를 빠르게 얻을 수 있습니다.",
+  "link": ""
+}

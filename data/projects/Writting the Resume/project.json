@@ -1,0 +1,140 @@
+{
+    "id": "ResumeBuilder",
+    "title": "AI Resume Builder",
+    "description": "사용자가 자신의 학력, 프로젝트, 기술 스택, 경험 데이터를 입력하면 AI가 이를 분석하여 직무별 맞춤형 이력서와 자기소개서를 생성하고 첨삭까지 제공하는 AI 취업 지원 플랫폼",
+
+    "background": {
+      "problem": "취업 준비생은 자신의 경험을 가지고 있지만 이를 기업이 원하는 역량 중심으로 표현하는 방법을 어려워하며, 기업마다 다른 자기소개서 요구사항에 맞춰 수정하는 과정에 많은 시간이 필요하다.",
+      "example": "사용자가 'AI 기반 뉴스 요약 서비스 개발 경험'을 입력하면 AI가 단순히 문장을 만드는 것이 아니라 해당 경험에서 사용 기술, 문제 해결 과정, 성과, 협업 경험을 분석하여 개발 직무 역량으로 변환한다."
+    },
+
+    "goal": [
+      "사용자의 경험을 데이터화하여 관리",
+      "기업별 요구 역량 분석",
+      "맞춤형 자기소개서 자동 생성",
+      "AI 기반 자기소개서 평가 및 개선"
+    ],
+
+    "architecture": {
+      "flow": [
+        "사용자 경험 입력",
+        "경험 데이터 구조화",
+        "기업 채용 데이터 검색",
+        "RAG 기반 관련 정보 검색",
+        "LLM 자기소개서 생성",
+        "AI 평가 및 개선 추천"
+      ]
+    },
+
+    "tags": [
+      "LLM",
+      "RAG",
+      "Vector Database",
+      "Prompt Engineering",
+      "NLP"
+    ],
+
+    "ai_features": [
+      {
+        "name": "Experience Analyzer",
+        "purpose": "비정형 경험 데이터를 분석하여 직무 역량으로 변환",
+
+        "input": {
+          "example": "학교 AI 프로젝트에서 FastAPI 서버 개발 및 모델 배포 담당"
+        },
+
+        "process": [
+          "LLM이 경험 문장 분석",
+          "핵심 행동(Action) 추출",
+          "사용 기술 추출",
+          "성과(Result) 분석",
+          "직무 역량 매핑"
+        ],
+
+        "output": {
+          "technical_skill": [
+            "Python",
+            "FastAPI",
+            "AI Model Serving"
+          ],
+          "competency": [
+            "Backend Development",
+            "Problem Solving"
+          ]
+        },
+
+        "ai_method": [
+          "Named Entity Recognition",
+          "Semantic Analysis"
+        ]
+      },
+
+      {
+        "name": "Company Matching RAG",
+        "purpose": "지원 기업에 맞는 자기소개서 생성",
+
+        "data": [
+          "기업 채용공고",
+          "직무 기술서",
+          "기업 인재상",
+          "합격 자기소개서 데이터"
+        ],
+
+        "process": [
+          "문서 임베딩 생성",
+          "Vector DB 저장",
+          "사용자 지원 기업 검색",
+          "관련 문서 Retrieval",
+          "LLM Context 전달"
+        ],
+
+        "technology": [
+          "FAISS",
+          "ChromaDB",
+          "Embedding Model"
+        ]
+      },
+
+      {
+        "name": "STAR Writing Agent",
+        "purpose": "경험을 자기소개서 구조로 변환",
+
+        "prompt_strategy": {
+          "role": "대기업 IT 직무 채용 담당자",
+          "rules": [
+            "사용자가 제공한 사실만 사용",
+            "과장 표현 금지",
+            "기술적 성과 강조",
+            "STAR 구조 적용"
+          ]
+        }
+      },
+
+      {
+        "name": "AI Resume Evaluator",
+        "purpose": "작성된 자기소개서 평가",
+
+        "evaluation": [
+          "직무 적합도",
+          "구체성",
+          "기술 표현력",
+          "성과 명확성"
+        ],
+
+        "output_example": {
+          "score": 82,
+          "weakness": "성과 부분 부족",
+          "recommendation": "프로젝트 결과물을 수치화하여 표현 필요"
+        }
+      }
+    ],
+
+    "possible_models": [
+      "GPT-4.1",
+      "Claude Sonnet",
+      "Qwen2.5-7B",
+      "Llama3"
+    ],
+
+    "expected_result": "사용자는 자신의 경험을 기업 요구사항에 맞는 전문적인 취업 문서로 변환할 수 있다."
+  }

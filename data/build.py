@@ -53,16 +53,7 @@ def build_projects_json():
         try:
             with open(project_json_path, "r", encoding="utf-8") as f:
                 project_data = json.load(f)
-
-            # 필수 필드 검증
-            required_fields = ["id", "title", "description", "tags", "link"]
-            missing_fields = [field for field in required_fields if field not in project_data]
-
-            if missing_fields:
-                print(f"❌ Error: {project_folder.name}/project.json")
-                print(f"   누락된 필드: {', '.join(missing_fields)}")
-                continue
-
+                
             # 프로젝트 추가
             projects.append(project_data)
             print(f"✅ {project_data['id']}: {project_data['title']}")

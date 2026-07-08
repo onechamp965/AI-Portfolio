@@ -1,25 +1,396 @@
 [
   {
-    "id": "interlocutor-adaptation",
-    "title": "Interlocutor Adaptation Dialogue System",
-    "description": "Incrementally Revealed Persona 환경에서 대화 상대방의 변화에 동적으로 적응하는 대화 생성 프레임워크 연구 및 데이터셋 구축",
+    "id": "ai-exam-schedule-manager",
+    "title": "AI Exam Schedule Manager",
+    "description": "공공기관 및 자격시험 운영기관에 분산되어 있는 시험 일정과 상세 정보를 하나의 플랫폼으로 통합하는 시험 정보 관리 서비스입니다. 시험 일정, 응시 조건, 시험 과목, 합격 기준, 공식 홈페이지 링크를 제공하며 AI 기반 자연어 검색과 시험 정보 요약 기능을 활용하여 사용자가 원하는 시험 정보를 빠르게 찾을 수 있도록 지원합니다.",
     "tags": [
+      "Search Engine",
       "NLP",
-      "Persona",
-      "Dialogue System",
-      "Dataset"
+      "Embedding Search",
+      "Information Retrieval",
+      "Data Crawling",
+      "LLM",
+      "Recommendation System"
     ],
-    "link": "https://github.com/example/interlocutor-adaptation"
+    "problem": "자격증 및 공공기관 시험 정보가 여러 기관 홈페이지에 분산되어 있어 사용자가 직접 여러 사이트를 방문해야 하며, 시험 일정과 응시 조건 같은 필요한 정보를 찾고 비교하는 과정이 어렵습니다.",
+    "solution": "여러 시험 기관의 데이터를 수집하여 통합 데이터베이스를 구축하고, 검색 기능과 AI 기능을 활용하여 시험 정보 조회부터 공식 접수 사이트 연결까지 제공하는 서비스를 개발합니다.",
+    "features": [
+      "공공기관 및 자격시험 일정 통합 검색",
+      "시험별 상세 정보 제공",
+      "시험 접수 및 공식 홈페이지 연결",
+      "시험 분야 및 조건별 필터링",
+      "시험 정보 데이터 관리"
+    ],
+    "ai_features": [
+      {
+        "name": "AI Natural Language Search",
+        "description": "사용자가 정확한 시험명을 몰라도 자연어 질문을 통해 원하는 시험 정보를 검색할 수 있도록 지원합니다.",
+        "example": "데이터 개발자가 준비하면 좋은 자격증 알려줘",
+        "technology": [
+          "NLP",
+          "Embedding Search",
+          "Semantic Search"
+        ]
+      },
+      {
+        "name": "AI Exam Information Summary",
+        "description": "긴 시험 공고와 안내 문서를 분석하여 접수 기간, 시험 일정, 응시 조건, 시험 과목 등 핵심 정보를 요약합니다.",
+        "technology": [
+          "LLM",
+          "Document Processing",
+          "Summarization"
+        ]
+      },
+      {
+        "name": "AI Exam Recommendation",
+        "description": "사용자의 목표 직무와 관심 분야를 분석하여 적합한 시험과 자격증을 추천합니다.",
+        "technology": [
+          "Recommendation System",
+          "LLM Reasoning"
+        ]
+      }
+    ],
+    "data_pipeline": {
+      "data_source": [
+        "공공기관 시험 홈페이지",
+        "자격증 운영기관 API",
+        "공공 데이터"
+      ],
+      "processing": [
+        "데이터 수집",
+        "시험 정보 정제",
+        "날짜 형식 통일",
+        "중복 데이터 제거",
+        "카테고리 분류"
+      ],
+      "storage": [
+        "PostgreSQL"
+      ]
+    },
+    "database": [
+      "exam",
+      "exam_schedule",
+      "exam_category",
+      "official_link"
+    ],
+    "technology_stack": {
+      "frontend": [
+        "React",
+        "TypeScript"
+      ],
+      "backend": [
+        "FastAPI",
+        "Python"
+      ],
+      "database": [
+        "PostgreSQL"
+      ],
+      "ai": [
+        "GPT API",
+        "Qwen",
+        "Embedding Model"
+      ]
+    },
+    "expected_effect": "사용자는 여러 시험 기관 사이트를 직접 확인하지 않고 하나의 플랫폼에서 시험 일정과 상세 정보를 확인하며, AI 기반 검색과 요약 기능을 통해 필요한 정보를 빠르게 얻을 수 있습니다.",
+    "link": ""
   },
   {
-    "id": "persona-scheduling",
-    "title": "Dynamic Persona Scheduling Framework",
-    "description": "대화 문맥에 따라 페르소나의 활성화 필요성을 실시간으로 평가하고 스케줄링하는 모듈형 아키텍처 개발",
+    "id": "ai-cbt-learning-platform",
+    "title": "AI CBT Learning Platform",
+    "description": "여러 사이트에 분산된 자격증 및 시험 기출문제를 하나의 플랫폼으로 통합하여 CBT 방식으로 제공하는 시험 학습 서비스입니다. 사용자는 실제 시험처럼 문제를 풀 수 있으며, AI를 활용하여 자동 채점 결과 분석, 오답 원인 분석, 개인 맞춤형 오답노트와 상세 해설을 생성할 수 있습니다.",
+    "tags": [
+      "CBT",
+      "LLM",
+      "RAG",
+      "AI Feedback",
+      "Web Crawling",
+      "Data Processing",
+      "Learning Platform"
+    ],
+    "problem": "기존 기출문제는 여러 사이트에 분산되어 있어 사용자가 문제를 찾고 관리하기 어렵고, 문제 풀이 후 틀린 문제를 정리하고 복습하는 과정이 비효율적입니다.",
+    "solution": "시험별 기출문제를 수집하여 통합 데이터베이스를 구축하고 CBT 환경을 제공하며, AI를 활용해 사용자의 오답 분석과 학습 자료 생성을 자동화합니다.",
+    "features": [
+      "다양한 사이트의 기출문제 데이터 수집 및 통합",
+      "시험별 CBT 문제 풀이 환경 제공",
+      "사용자 답안 기반 자동 채점",
+      "AI 기반 오답 원인 분석",
+      "AI 기반 개인 맞춤형 오답노트 생성",
+      "AI 상세 해설 및 관련 개념 제공"
+    ],
+    "ai_features": [
+      {
+        "name": "AI Wrong Answer Note Generator",
+        "description": "사용자가 틀린 문제를 분석하여 오답 원인, 관련 개념, 복습 방향을 자동 생성",
+        "technology": [
+          "LLM",
+          "Prompt Engineering",
+          "RAG"
+        ]
+      },
+      {
+        "name": "AI Explanation Generator",
+        "description": "문제와 정답 데이터를 기반으로 이해하기 쉬운 해설과 오답 선택지 분석 제공",
+        "technology": [
+          "LLM",
+          "RAG"
+        ]
+      }
+    ],
+    "data_pipeline": {
+      "collection": [
+        "Web Crawling",
+        "Public Data",
+        "Manual Input"
+      ],
+      "processing": [
+        "HTML Parsing",
+        "Data Cleaning",
+        "Duplicate Removal",
+        "Question Formatting"
+      ],
+      "storage": [
+        "PostgreSQL"
+      ]
+    },
+    "database": [
+      "exam",
+      "question",
+      "user_answer",
+      "wrong_note"
+    ],
+    "technology_stack": {
+      "frontend": [
+        "React",
+        "TypeScript"
+      ],
+      "backend": [
+        "FastAPI",
+        "Python"
+      ],
+      "database": [
+        "PostgreSQL"
+      ],
+      "ai": [
+        "GPT API",
+        "Qwen",
+        "Llama",
+        "Embedding Model"
+      ]
+    },
+    "expected_effect": "사용자는 여러 사이트를 방문하지 않고 하나의 플랫폼에서 기출문제를 학습할 수 있으며, AI를 통해 효율적인 오답 복습과 시험 준비가 가능합니다.",
+    "link": ""
+  },
+  {
+    "id": "ai-story-writer",
+    "title": "AI Story Writer",
+    "description": "사용자가 입력한 주제와 목적을 기반으로 AI Agent가 콘텐츠 기획, 자료 조사, 글 작성, SEO 최적화, 이미지 생성까지 자동으로 수행하는 AI 콘텐츠 제작 플랫폼입니다. LLM과 RAG 기술을 활용하여 최신 정보를 검색하고, 여러 AI Agent가 역할을 분리하여 고품질 블로그 및 콘텐츠 제작을 지원합니다.",
     "tags": [
       "LLM",
+      "AI Agent",
+      "RAG",
       "Prompt Engineering",
-      "Evaluation Metric"
+      "Content Generation",
+      "SEO",
+      "Image Generation"
     ],
-    "link": "#"
+    "problem": "콘텐츠 제작자는 주제 선정, 자료 조사, 글 구조 설계, 작성, 검색 최적화, 이미지 제작까지 많은 반복 작업을 수행해야 하며, 초보자는 전문적인 콘텐츠 제작 과정에 어려움을 겪습니다.",
+    "solution": "AI Agent 구조를 활용하여 콘텐츠 기획, 정보 조사, 글 작성, SEO 최적화, 이미지 생성 과정을 자동화하고 사용자가 아이디어만 입력해도 완성된 콘텐츠를 제작할 수 있도록 지원합니다.",
+    "features": [
+      "AI 기반 콘텐츠 주제 분석 및 기획",
+      "최신 정보 검색 및 자료 조사",
+      "LLM 기반 블로그 글 자동 생성",
+      "SEO 키워드 분석 및 제목 최적화",
+      "콘텐츠 기반 이미지 및 썸네일 생성"
+    ],
+    "ai_features": [
+      {
+        "name": "AI Content Planner",
+        "description": "사용자의 주제를 분석하여 콘텐츠 방향, 예상 독자, 목차, 핵심 키워드를 생성합니다.",
+        "technology": [
+          "LLM",
+          "Prompt Engineering"
+        ]
+      },
+      {
+        "name": "Research Agent",
+        "description": "외부 자료를 검색하고 RAG 기반으로 필요한 정보를 수집하여 콘텐츠 작성에 활용합니다.",
+        "technology": [
+          "RAG",
+          "Web Search",
+          "Embedding"
+        ]
+      },
+      {
+        "name": "Writer Agent",
+        "description": "수집된 정보와 기획 데이터를 기반으로 목적에 맞는 콘텐츠를 자동 작성합니다.",
+        "technology": [
+          "LLM",
+          "Natural Language Generation"
+        ]
+      },
+      {
+        "name": "SEO Optimization AI",
+        "description": "검색 키워드와 검색 의도를 분석하여 제목, 키워드, 콘텐츠 구조를 개선합니다.",
+        "technology": [
+          "NLP",
+          "Keyword Analysis"
+        ]
+      },
+      {
+        "name": "AI Image Generator",
+        "description": "작성된 콘텐츠를 분석하여 관련 이미지와 썸네일 제작을 위한 프롬프트를 생성합니다.",
+        "technology": [
+          "Stable Diffusion",
+          "Sana",
+          "Image Generation"
+        ]
+      }
+    ],
+    "architecture": [
+      "Multi Agent System",
+      "LLM Pipeline",
+      "RAG Architecture"
+    ],
+    "technology_stack": {
+      "frontend": [
+        "React",
+        "TypeScript"
+      ],
+      "backend": [
+        "FastAPI",
+        "Python"
+      ],
+      "database": [
+        "PostgreSQL",
+        "Vector Database"
+      ],
+      "ai": [
+        "GPT API",
+        "Qwen",
+        "Llama",
+        "Embedding Model"
+      ]
+    },
+    "expected_effect": "사용자는 단순한 아이디어 입력만으로 AI가 자료 조사부터 콘텐츠 작성, SEO 최적화, 이미지 제작까지 수행하여 빠르고 효율적인 콘텐츠 제작이 가능합니다."
+  },
+  {
+    "id": "ResumeBuilder",
+    "title": "AI Resume Builder",
+    "description": "사용자가 자신의 학력, 프로젝트, 기술 스택, 경험 데이터를 입력하면 AI가 이를 분석하여 직무별 맞춤형 이력서와 자기소개서를 생성하고 첨삭까지 제공하는 AI 취업 지원 플랫폼",
+    "background": {
+      "problem": "취업 준비생은 자신의 경험을 가지고 있지만 이를 기업이 원하는 역량 중심으로 표현하는 방법을 어려워하며, 기업마다 다른 자기소개서 요구사항에 맞춰 수정하는 과정에 많은 시간이 필요하다.",
+      "example": "사용자가 'AI 기반 뉴스 요약 서비스 개발 경험'을 입력하면 AI가 단순히 문장을 만드는 것이 아니라 해당 경험에서 사용 기술, 문제 해결 과정, 성과, 협업 경험을 분석하여 개발 직무 역량으로 변환한다."
+    },
+    "goal": [
+      "사용자의 경험을 데이터화하여 관리",
+      "기업별 요구 역량 분석",
+      "맞춤형 자기소개서 자동 생성",
+      "AI 기반 자기소개서 평가 및 개선"
+    ],
+    "architecture": {
+      "flow": [
+        "사용자 경험 입력",
+        "경험 데이터 구조화",
+        "기업 채용 데이터 검색",
+        "RAG 기반 관련 정보 검색",
+        "LLM 자기소개서 생성",
+        "AI 평가 및 개선 추천"
+      ]
+    },
+    "tags": [
+      "LLM",
+      "RAG",
+      "Vector Database",
+      "Prompt Engineering",
+      "NLP"
+    ],
+    "ai_features": [
+      {
+        "name": "Experience Analyzer",
+        "purpose": "비정형 경험 데이터를 분석하여 직무 역량으로 변환",
+        "input": {
+          "example": "학교 AI 프로젝트에서 FastAPI 서버 개발 및 모델 배포 담당"
+        },
+        "process": [
+          "LLM이 경험 문장 분석",
+          "핵심 행동(Action) 추출",
+          "사용 기술 추출",
+          "성과(Result) 분석",
+          "직무 역량 매핑"
+        ],
+        "output": {
+          "technical_skill": [
+            "Python",
+            "FastAPI",
+            "AI Model Serving"
+          ],
+          "competency": [
+            "Backend Development",
+            "Problem Solving"
+          ]
+        },
+        "ai_method": [
+          "Named Entity Recognition",
+          "Semantic Analysis"
+        ]
+      },
+      {
+        "name": "Company Matching RAG",
+        "purpose": "지원 기업에 맞는 자기소개서 생성",
+        "data": [
+          "기업 채용공고",
+          "직무 기술서",
+          "기업 인재상",
+          "합격 자기소개서 데이터"
+        ],
+        "process": [
+          "문서 임베딩 생성",
+          "Vector DB 저장",
+          "사용자 지원 기업 검색",
+          "관련 문서 Retrieval",
+          "LLM Context 전달"
+        ],
+        "technology": [
+          "FAISS",
+          "ChromaDB",
+          "Embedding Model"
+        ]
+      },
+      {
+        "name": "STAR Writing Agent",
+        "purpose": "경험을 자기소개서 구조로 변환",
+        "prompt_strategy": {
+          "role": "대기업 IT 직무 채용 담당자",
+          "rules": [
+            "사용자가 제공한 사실만 사용",
+            "과장 표현 금지",
+            "기술적 성과 강조",
+            "STAR 구조 적용"
+          ]
+        }
+      },
+      {
+        "name": "AI Resume Evaluator",
+        "purpose": "작성된 자기소개서 평가",
+        "evaluation": [
+          "직무 적합도",
+          "구체성",
+          "기술 표현력",
+          "성과 명확성"
+        ],
+        "output_example": {
+          "score": 82,
+          "weakness": "성과 부분 부족",
+          "recommendation": "프로젝트 결과물을 수치화하여 표현 필요"
+        }
+      }
+    ],
+    "possible_models": [
+      "GPT-4.1",
+      "Claude Sonnet",
+      "Qwen2.5-7B",
+      "Llama3"
+    ],
+    "expected_result": "사용자는 자신의 경험을 기업 요구사항에 맞는 전문적인 취업 문서로 변환할 수 있다."
   }
 ]

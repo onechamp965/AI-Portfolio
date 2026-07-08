@@ -1,0 +1,86 @@
+{
+  "id": "ai-cbt-learning-platform",
+  "title": "AI CBT Learning Platform",
+  "description": "여러 사이트에 분산된 자격증 및 시험 기출문제를 하나의 플랫폼으로 통합하여 CBT 방식으로 제공하는 시험 학습 서비스입니다. 사용자는 실제 시험처럼 문제를 풀 수 있으며, AI를 활용하여 자동 채점 결과 분석, 오답 원인 분석, 개인 맞춤형 오답노트와 상세 해설을 생성할 수 있습니다.",
+  "tags": [
+    "CBT",
+    "LLM",
+    "RAG",
+    "AI Feedback",
+    "Web Crawling",
+    "Data Processing",
+    "Learning Platform"
+  ],
+  "problem": "기존 기출문제는 여러 사이트에 분산되어 있어 사용자가 문제를 찾고 관리하기 어렵고, 문제 풀이 후 틀린 문제를 정리하고 복습하는 과정이 비효율적입니다.",
+  "solution": "시험별 기출문제를 수집하여 통합 데이터베이스를 구축하고 CBT 환경을 제공하며, AI를 활용해 사용자의 오답 분석과 학습 자료 생성을 자동화합니다.",
+  "features": [
+    "다양한 사이트의 기출문제 데이터 수집 및 통합",
+    "시험별 CBT 문제 풀이 환경 제공",
+    "사용자 답안 기반 자동 채점",
+    "AI 기반 오답 원인 분석",
+    "AI 기반 개인 맞춤형 오답노트 생성",
+    "AI 상세 해설 및 관련 개념 제공"
+  ],
+  "ai_features": [
+    {
+      "name": "AI Wrong Answer Note Generator",
+      "description": "사용자가 틀린 문제를 분석하여 오답 원인, 관련 개념, 복습 방향을 자동 생성",
+      "technology": [
+        "LLM",
+        "Prompt Engineering",
+        "RAG"
+      ]
+    },
+    {
+      "name": "AI Explanation Generator",
+      "description": "문제와 정답 데이터를 기반으로 이해하기 쉬운 해설과 오답 선택지 분석 제공",
+      "technology": [
+        "LLM",
+        "RAG"
+      ]
+    }
+  ],
+  "data_pipeline": {
+    "collection": [
+      "Web Crawling",
+      "Public Data",
+      "Manual Input"
+    ],
+    "processing": [
+      "HTML Parsing",
+      "Data Cleaning",
+      "Duplicate Removal",
+      "Question Formatting"
+    ],
+    "storage": [
+      "PostgreSQL"
+    ]
+  },
+  "database": [
+    "exam",
+    "question",
+    "user_answer",
+    "wrong_note"
+  ],
+  "technology_stack": {
+    "frontend": [
+      "React",
+      "TypeScript"
+    ],
+    "backend": [
+      "FastAPI",
+      "Python"
+    ],
+    "database": [
+      "PostgreSQL"
+    ],
+    "ai": [
+      "GPT API",
+      "Qwen",
+      "Llama",
+      "Embedding Model"
+    ]
+  },
+  "expected_effect": "사용자는 여러 사이트를 방문하지 않고 하나의 플랫폼에서 기출문제를 학습할 수 있으며, AI를 통해 효율적인 오답 복습과 시험 준비가 가능합니다.",
+  "link": ""
+}
