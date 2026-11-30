@@ -46,7 +46,7 @@ export default function Navigation() {
             className="flex items-center space-x-2 cursor-pointer group"
           >
             <span className="font-display text-2xl font-bold tracking-wider text-white group-hover:text-glow-cyan transition-all">
-              NEXUS
+              AI PORTFOLIO
             </span>
             <span className="w-2 h-2 rounded-full bg-[#00D9FF] pulse-glow shadow-[0_0_8px_#00D9FF]" />
           </div>

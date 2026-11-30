@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# AI Developer Portfolio
 
-# Run and deploy your AI Studio app
+Portfolio site for planning and code-review work, with three browser-based project demos. The site and demos do not require API keys or paid services.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/fe0ffb35-8a16-480c-a9ec-30aecc63c9b4
+```bash
+npm ci
+npm run dev
+```
 
-## Run Locally
+Open the local URL printed by the server (default: `http://localhost:3000`). Project demos are linked from the Projects section and are included from `public/portfolio-projects/`.
 
-**Prerequisites:**  Node.js
+## Production build
 
+```bash
+npm run build
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Vite writes a static site to `dist/`; the project demos are copied into `dist/portfolio-projects/`. The GitHub Pages workflow builds this folder before publishing it.

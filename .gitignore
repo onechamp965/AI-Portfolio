@@ -13,6 +13,7 @@ __pycache__/
 venv/
 ENV/
 web/node_modules/*
+web/dist/
 
 # 예시 파일 (학생용 참고자료, Git 추적 제외)
 examples/

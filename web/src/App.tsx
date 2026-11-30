@@ -9,7 +9,6 @@ import GalaxyBackground from "./components/GalaxyBackground";
 import Hero from "./components/Hero";
 import StellarProfile from "./components/StellarProfile";
 import Missions from "./components/Missions";
-import AIAssistant from "./components/AIAssistant";
 import TransmissionLogs from "./components/TransmissionLogs";
 import TechCluster from "./components/TechCluster";
 import Contact from "./components/Contact";
@@ -37,16 +36,13 @@ export default function App() {
           {/* Section 4: Missions Showcase */}
           <Missions />
 
-          {/* Section 5: Real-time AI Assistant Command Console */}
-          <AIAssistant />
-
-          {/* Section 6: Transmission Logs Technical Articles */}
+          {/* Section 5: Troubleshooting notes */}
           <TransmissionLogs />
 
-          {/* Section 7: Tech Cluster Matrix */}
+          {/* Section 6: Tools and working style */}
           <TechCluster />
 
-          {/* Section 8: Uplink Terminal */}
+          {/* Section 7: Contact */}
           <Contact />
         </main>
 

@@ -32,12 +32,12 @@ export default function Hero() {
               {/* Version Badge */}
               <div className="space-y-1">
                 <div className="label font-mono text-[#38BDF8] text-xs font-bold tracking-widest uppercase">
-                  {language === "ko" ? "개인용 AI 배포 터미널" : "PERSONAL AI DEPLOYMENT TERMINAL"}
+                  {language === "ko" ? "AI 개발자 포트폴리오" : "AI DEVELOPER PORTFOLIO"}
                 </div>
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#062A3A]/60 border border-[#00D9FF]/20 text-[10px] font-mono text-[#00D9FF]">
                   <span className="w-2 h-2 rounded-full bg-[#00D9FF] pulse-glow" />
                   <span className="tracking-widest">
-                    {language === "ko" ? "코스믹 V3.14 배포 완료" : "COSMIC V3.14 DEPLOYED"}
+                    {language === "ko" ? "기획 · 리뷰 · 구현" : "PLAN · REVIEW · BUILD"}
                   </span>
                 </div>
               </div>
@@ -45,22 +45,22 @@ export default function Hero() {
               {/* Main Displays */}
               <div className="space-y-4">
                 <h1 className="font-display text-7xl sm:text-8xl font-extrabold tracking-tight text-white leading-none">
-                  NEXUS
+                  AI DEV
                 </h1>
                 <div className="flex items-center space-x-3 text-[#00D9FF] text-lg font-mono">
                   <Compass className="w-5 h-5 text-[#00D9FF] animate-spin-slow" />
                   <span className="tracking-wide">
-                    {language === "ko" ? "AI 및 데이터 엔지니어링 포트폴리오" : "AI & DATA ENGINEERING PORTFOLIO"}
+                  {language === "ko" ? "AI 개발자 · 제품을 끝까지 만드는 사람" : "AI Developer · Product Builder"}
                   </span>
                 </div>
                 <p className="max-w-xl text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
                   {language === "ko" ? (
                     <>
-                      <strong className="text-white">신경망 아키텍처</strong>, <strong className="text-[#38BDF8]">RAG 시스템</strong>, 그리고 <strong className="text-white">자율형 데이터 파이프라인</strong>을 설계하며, 오프라인 상의 초고성능 로컬 추론 기술의 발전을 개척하고 있습니다.
+                      <strong className="text-white">기획과 코드 리뷰</strong> 경험을 바탕으로, 평소의 불편을 해결하는 <strong className="text-[#38BDF8]">AI 제품과 웹 도구</strong>를 직접 만들고 다듬습니다.
                     </>
                   ) : (
                     <>
-                      Designing <strong className="text-white">Neural Architectures</strong>, <strong className="text-[#38BDF8]">RAG Systems</strong>, and <strong className="text-white">Autonomous Data Pipelines</strong>, pioneering high-performance local offline inference.
+                      I turn everyday friction into <strong className="text-white">AI products and web tools</strong>, drawing on experience in planning and code review.
                     </>
                   )}
                 </p>
@@ -72,7 +72,7 @@ export default function Hero() {
                   onClick={() => scrollToSection("missions")}
                   className="inline-flex items-center space-x-2 bg-[#00D9FF] hover:bg-[#38BDF8] text-slate-950 font-mono text-xs font-bold px-6 py-3 rounded-lg shadow-[0_0_15px_rgba(0,217,255,0.4)] transition-all cursor-pointer uppercase tracking-wider"
                 >
-                  <span>{language === "ko" ? "미션 탐색" : "EXPLORE MISSIONS"}</span>
+                  <span>{language === "ko" ? "프로젝트 보기" : "VIEW PROJECTS"}</span>
                   <Compass className="w-4 h-4" />
                 </button>
               </div>
@@ -126,8 +126,8 @@ export default function Hero() {
                   }}
                 >
                   <span className="absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-20" />
-                  <span className="font-mono text-[10px] font-bold text-amber-950 tracking-tighter z-10 drop-shadow-md">AI CORE</span>
-                  <span className="font-mono text-[8.5px] text-amber-950/90 font-extrabold z-10 uppercase tracking-wide drop-shadow-md">v3.14</span>
+                  <span className="font-mono text-[10px] font-bold text-amber-950 tracking-tighter z-10 drop-shadow-md">IDEA</span>
+                  <span className="font-mono text-[8.5px] text-amber-950/90 font-extrabold z-10 uppercase tracking-wide drop-shadow-md">TOOL</span>
                 </div>
 
                 {/* Orbit 1: Inner Planet (FastAPI Node) */}
@@ -197,33 +197,31 @@ export default function Hero() {
 
           </div>
 
-          {/* Bottom metadata panel exactly from Immersive UI specification */}
+          {/* Portfolio summary */}
           <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-6 relative z-10">
             <div className="font-mono text-xs">
               <div className="label text-[#38BDF8] font-bold text-[9px] uppercase tracking-widest">
-                {language === "ko" ? "코어 모델" : "CORE MODEL"}
+                {language === "ko" ? "주요 경험" : "CORE EXPERIENCE"}
               </div>
-              <span className="text-white font-medium">Qwen2.5 32B Instruct</span>
+              <span className="text-white font-medium">{language === "ko" ? "기획 · 코드 리뷰" : "Planning · Code review"}</span>
             </div>
             <div className="font-mono text-xs">
               <div className="label text-[#38BDF8] font-bold text-[9px] uppercase tracking-widest">
-                {language === "ko" ? "데이터베이스" : "DATABASE"}
+                {language === "ko" ? "프로젝트" : "PROJECTS"}
               </div>
-              <span className="text-white font-medium">Qdrant Vector DB</span>
+              <span className="text-white font-medium">{language === "ko" ? "무료 웹 도구 3개" : "3 free web tools"}</span>
             </div>
             <div className="font-mono text-xs">
               <div className="label text-[#38BDF8] font-bold text-[9px] uppercase tracking-widest">
-                {language === "ko" ? "지역 노드" : "LOCAL NODE"}
+                {language === "ko" ? "프론트엔드" : "FRONTEND"}
               </div>
-              <span className="text-white font-medium">Local Mac M4 Studio</span>
+              <span className="text-white font-medium">HTML · CSS · JavaScript</span>
             </div>
             <div className="font-mono text-xs">
               <div className="label text-[#38BDF8] font-bold text-[9px] uppercase tracking-widest">
-                {language === "ko" ? "신호 강도" : "SIGNAL STRENGTH"}
+                {language === "ko" ? "관심 역할" : "ROLE FOCUS"}
               </div>
-              <span className="text-emerald-400 font-bold">
-                {language === "ko" ? "94% 정상 (NOMINAL)" : "94% NOMINAL"}
-              </span>
+              <span className="text-emerald-400 font-bold">{language === "ko" ? "AI 개발" : "AI development"}</span>
             </div>
           </div>
 
