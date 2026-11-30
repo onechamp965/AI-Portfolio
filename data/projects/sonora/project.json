@@ -1,0 +1,61 @@
+{
+  "id": "sonora",
+  "title": "SONORA 무료 음악 브리프 스튜디오",
+  "description": "막연한 곡 아이디어를 보컬·장르·감정이 구조화된 생성 프롬프트로 바꾸는 로컬 우선 도구.",
+  "tags": [
+    "HTML",
+    "CSS",
+    "Vanilla JavaScript",
+    "Node.js",
+    "localStorage"
+  ],
+  "problem": "기획 의도가 음악 생성기에 잘 전달되지 않고, 음악 API는 예상치 못한 유료 사용료가 생길 수 있다.",
+  "solution": "직접 조정 가능한 사운드 팔레트, 샘플, 브리프 미리보기·복사·텍스트 내보내기를 제공하고 외부 API 호출을 제거했다.",
+  "features": [
+    "설치와 계정 없이 브라우저에서 실행",
+    "입력값 로컬 저장",
+    "무료 내보내기 또는 플레이"
+  ],
+  "ai_features": [],
+  "technology_stack": {
+    "frontend": [
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+      "Node.js",
+      "localStorage"
+    ],
+    "backend": [
+      "Node.js 정적 서버"
+    ],
+    "storage": [
+      "localStorage"
+    ]
+  },
+  "expected_effect": "비용과 설정 부담을 없애고 핵심 작업을 빠르게 반복할 수 있다.",
+  "link": "projects/sonora/index.html",
+  "portfolio_notes": {
+    "why": "기획 의도가 음악 생성기에 잘 전달되지 않고, 음악 API는 예상치 못한 유료 사용료가 생길 수 있다.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+      "Node.js",
+      "localStorage"
+    ],
+    "troubleshooting": [
+      {
+        "problem": "생성 미리보기 버튼을 찾기 어려웠다.",
+        "fix": "고정된 하단 액션 영역으로 미리보기 접근성을 높이고 실제 샘플 흐름을 검증했다."
+      },
+      {
+        "problem": "클립보드 API가 브라우저 정책에 따라 실패할 수 있다.",
+        "fix": "Clipboard API와 execCommand 대체 경로, 복사 완료 상태를 구현했다."
+      },
+      {
+        "problem": "음원 생성 API는 유료 호출을 발생시킬 수 있다.",
+        "fix": "유료 API 라우트와 키 설정을 제거하고 로컬 프롬프트 내보내기로 범위를 고정했다."
+      }
+    ]
+  }
+}
