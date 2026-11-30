@@ -2,6 +2,16 @@
 
 AI 기반 포트폴리오 웹사이트 + RAG 챗봇 실습 템플릿
 
+## Featured free projects
+
+Three browser-first projects are included in [`projects/`](projects/README.md). They run without paid APIs, subscriptions, or user accounts. Each has a runnable demo and a case-study README with the reason for building it, stack, and three troubleshooting stories.
+
+- [SONORA — music brief studio](projects/sonora/index.html)
+- [Review Ready — code review desk](projects/review-ready/index.html)
+- [Last Light — five-night survival game](projects/last-light/index.html)
+
+To run any project locally, open its folder and start `python3 -m http.server 8000`.
+
 ---
 
 ## 🎯 프로젝트 소개
