@@ -349,13 +349,19 @@ $('#copyBrief').addEventListener('click', async () => {
   const button = $('#copyBrief');
   const copied = await copyText($('#briefOutput').textContent);
   if (!copied) {
+    $('#generationMessage').textContent = '클립보드 접근이 막혀 있어요. 아래 생성 프롬프트를 선택해 직접 복사해주세요.';
+    button.innerHTML = '직접 복사하기 <b>↗</b>';
     toast('복사할 수 없어요. 프롬프트를 선택해 직접 복사해주세요.');
     return;
   }
   button.innerHTML = '복사 완료 <b>✓</b>';
+  $('#generationMessage').textContent = '생성 프롬프트를 클립보드에 복사했어요.';
   toast('생성 프롬프트를 복사했어요.');
   clearTimeout(copyResetTimer);
-  copyResetTimer = setTimeout(() => { button.innerHTML = '프롬프트 복사 <b>▣</b>'; }, 2200);
+  copyResetTimer = setTimeout(() => {
+    button.innerHTML = '프롬프트 복사 <b>▣</b>';
+    $('#generationMessage').textContent = '생성 전에 사운드 지시문을 확인하고 복사할 수 있어요.';
+  }, 2200);
 });
 
 $('#pipelineInfo').addEventListener('click', () => {
