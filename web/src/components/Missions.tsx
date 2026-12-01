@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, ClipboardCheck, MoonStar, Music2 } from "lucide-react";
+import { ArrowUpRight, ClipboardCheck, Home, MoonStar, Music2 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Missions() {
@@ -35,6 +35,20 @@ export default function Missions() {
     },
     {
       id: "03",
+      title: "집값표",
+      subtitle: language === "ko" ? "부동산 매물 현금흐름 계산기" : "Property cash flow calculator",
+      description: language === "ko"
+        ? "매입 비용, 보증금, 월세, 공실, 유지비와 대출을 입력해 예상 현금흐름과 수익 지표를 비교합니다."
+        : "Compare estimated cash flow and return metrics from purchase costs, rent, vacancy, upkeep, and financing.",
+      stack: ["HTML", "CSS", "JavaScript", "localStorage", "CSV"],
+      features: language === "ko"
+        ? ["월 현금흐름과 현금 수익률", "대출 상환액·DSCR·손익분기 공실률", "시나리오 저장과 CSV 내보내기"]
+        : ["Monthly cash flow and cash yield", "Loan payment, DSCR, and break-even vacancy", "Save scenarios and export CSV"],
+      href: "./portfolio-projects/landcalc/index.html",
+      icon: <Home className="w-5 h-5" />,
+    },
+    {
+      id: "04",
       title: "Last Light",
       subtitle: language === "ko" ? "다섯 밤의 생존 게임" : "A five-night survival game",
       description: language === "ko"
@@ -59,7 +73,7 @@ export default function Missions() {
           </h2>
           <div className="flex-1 h-[1px] bg-gradient-to-r from-[#00D9FF]/20 to-transparent ml-4" />
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-5">
           {projects.map((project) => (
             <article key={project.id} className="p-6 sm:p-7 glass bg-[#062A3A]/15 border border-slate-800/80 rounded-2xl flex flex-col">
               <div className="flex items-start justify-between gap-4 mb-6">

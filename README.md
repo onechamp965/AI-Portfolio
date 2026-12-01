@@ -7,6 +7,7 @@
 - [SONORA](projects/sonora/index.html) — 음악 생성용 브리프와 프롬프트를 작성·미리보기·내보내기
 - [Review Ready](projects/review-ready/index.html) — 코드 리뷰 체크리스트와 코멘트 초안 정리
 - [Last Light](projects/last-light/index.html) — 자원 관리와 선택으로 진행하는 5일 생존 게임
+- [집값표 (LandCalc)](projects/landcalc/index.html) — 임대 수익·대출·공실을 반영해 매물의 현금흐름을 비교
 
 각 프로젝트 폴더에는 제작 이유, 기술 스택, 트러블슈팅과 실행 방법이 정리되어 있습니다.
 

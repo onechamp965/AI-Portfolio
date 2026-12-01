@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f4ef">
+  <title>집값표 · 부동산 매물 분석기</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout-fixes.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">ㅈ</span> 집값표</a><div class="top-note"><i></i> 입력 정보는 이 기기에만 저장됩니다</div></header>
+  <main class="shell">
+    <section class="hero"><div><span class="eyebrow">PROPERTY UNDERWRITING · 01</span><h1>이 매물,<br><em>숫자로 먼저</em> 살펴보기.</h1><p>매입 비용과 임대 조건을 입력하면 현금흐름과 금리·공실 변화에 따른 시나리오를 계산합니다.</p></div><div class="hero-stamp"><span>LOCAL</span><b>NO API<br>NO ACCOUNT</b><small>직접 입력한 가정으로 계산</small></div></section>
+    <div class="workspace">
+      <section class="form-panel panel">
+        <div class="panel-heading"><div><span class="eyebrow">DEAL INPUT</span><h2>매물 조건</h2></div><button class="text-button" id="reset">초기화</button></div>
+        <form id="dealForm">
+          <label class="wide">매물 이름<input id="name" maxlength="48" value="성수동 다세대 · 2층" autocomplete="off"></label>
+          <div class="section-label">매입 비용 <span>만원</span></div>
+          <label>매매가<input id="price" type="number" min="0" step="100" value="30000" inputmode="decimal"></label>
+          <label>취득·중개 비용<input id="buyCost" type="number" min="0" step="10" value="1500" inputmode="decimal"></label>
+          <label>수리·초기 비용<input id="repair" type="number" min="0" step="10" value="500" inputmode="decimal"></label>
+          <label>임대 보증금<input id="deposit" type="number" min="0" step="100" value="2000" inputmode="decimal"></label>
+          <div class="section-label">임대 운영 <span>월 기준</span></div>
+          <label>월세 <span class="unit">만원</span><input id="rent" type="number" min="0" step="1" value="120" inputmode="decimal"></label>
+          <label>공실률 <span class="unit">%</span><input id="vacancy" type="number" min="0" max="100" step="1" value="5" inputmode="decimal"></label>
+          <label>관리·유지비 <span class="unit">만원/월</span><input id="upkeep" type="number" min="0" step="1" value="18" inputmode="decimal"></label>
+          <label>보유세 등 <span class="unit">만원/년</span><input id="tax" type="number" min="0" step="10" value="100" inputmode="decimal"></label>
+          <div class="section-label">대출 조건</div>
+          <label>대출 금액 <span class="unit">만원</span><input id="loan" type="number" min="0" step="100" value="15000" inputmode="decimal"></label>
+          <label>연 이자율 <span class="unit">%</span><input id="rate" type="number" min="0" max="30" step="0.1" value="4.2" inputmode="decimal"></label>
+          <label class="wide">상환 기간 <span class="unit">년 · 원리금 균등 가정</span><input id="term" type="number" min="1" max="50" step="1" value="30" inputmode="numeric"></label>
+          <button class="save-button" type="submit">분석 저장</button>
+          <p class="form-hint">값은 브라우저에 자동 저장됩니다. 금액 단위는 모두 만원입니다.</p>
+        </form>
+      </section>
+      <section class="results-column">
+        <div class="result-head"><div><span class="eyebrow">ANALYSIS</span><h2 id="resultName">성수동 다세대 · 2층</h2></div><div class="live-pill"><i></i> 실시간 계산</div></div>
+        <div class="metric-grid">
+          <article class="metric primary"><span>필요 자기자본</span><strong id="equity">—</strong><small>매입비용 + 초기비용 − 대출 − 보증금</small></article>
+          <article class="metric"><span>월 순현금흐름</span><strong id="cashflow">—</strong><small>공실·운영비·세금·대출상환 반영</small></article>
+          <article class="metric"><span>연 현금수익률</span><strong id="cashYield">—</strong><small>자기자본 대비 연 현금흐름 · 소득세 차감 전</small></article>
+          <article class="metric"><span>Cap rate</span><strong id="capRate">—</strong><small>대출 전 순영업소득 ÷ 총투입비</small></article>
+          <article class="metric"><span>DSCR</span><strong id="dscr">—</strong><small>순영업소득 ÷ 연간 원리금</small></article>
+          <article class="metric"><span>손익분기 공실률</span><strong id="breakEven">—</strong><small>대출·고정비를 감당할 수 있는 최대 공실</small></article>
+        </div>
+        <section class="scenario panel"><div class="panel-heading"><div><span class="eyebrow">STRESS TEST</span><h2>조건이 달라지면</h2></div><span class="subtle">기준 대비 월 현금흐름</span></div><div class="scenario-list" id="scenarios"></div><p class="scenario-note">금리는 ±1%p, 월세는 −10%, 공실은 +5%p로 가정합니다.</p></section>
+        <section class="saved panel"><div class="panel-heading"><div><span class="eyebrow">SAVED DEALS</span><h2>저장한 매물 <span id="savedCount">0</span></h2></div><button class="text-button" id="export">CSV 내보내기</button></div><div id="savedDeals" class="saved-list"><p class="empty">분석을 저장하면 여기서 조건을 비교할 수 있어요.</p></div></section>
+        <p class="disclaimer">참고용 계산 도구입니다. 세금·취득 비용·대출 조건은 실제와 다를 수 있습니다. 입력한 가정을 확인하고 전문가와 별도로 검토하세요.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
