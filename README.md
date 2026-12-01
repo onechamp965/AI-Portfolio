@@ -8,6 +8,7 @@
 - [Review Ready](projects/review-ready/index.html) — 코드 리뷰 체크리스트와 코멘트 초안 정리
 - [Last Light](projects/last-light/index.html) — 자원 관리와 선택으로 진행하는 5일 생존 게임
 - [집값표 (LandCalc)](projects/landcalc/index.html) — 임대 수익·대출·공실을 반영해 매물의 현금흐름을 비교
+- [Spec Gap](projects/spec-gap/index.html) — 기획 초안의 모호함과 누락 조건을 원문 근거 기반 질문으로 정리
 
 각 프로젝트 폴더에는 제작 이유, 기술 스택, 트러블슈팅과 실행 방법이 정리되어 있습니다.
 
@@ -28,4 +29,4 @@ cd web
 npm run build
 ```
 
-빌드 결과는 `web/dist/`에 생성됩니다. 세 프로젝트 데모도 함께 포함되며, GitHub Pages 워크플로에서 이 폴더를 배포합니다.
+빌드 결과는 `web/dist/`에 생성됩니다. 각 프로젝트 데모도 함께 포함되며, GitHub Pages 워크플로에서 이 폴더를 배포합니다.

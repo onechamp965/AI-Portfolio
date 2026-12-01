@@ -635,5 +635,71 @@
         }
       ]
     }
+  },
+  {
+    "id": "spec-gap",
+    "title": "Spec Gap 요구사항 누락 탐지기",
+    "description": "기획 초안의 모호한 표현, 빠진 상태와 일부 정책 충돌을 원문 근거와 확인 질문으로 정리하는 로컬 우선 규칙 검토 도구.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+      "localStorage",
+      "Requirements Review"
+    ],
+    "problem": "정상 흐름을 중심으로 기획하면 실패·빈 상태·권한·접근성 같은 조건이 구현 중 뒤늦게 발견되고, 모호한 표현은 담당자마다 다르게 해석된다.",
+    "solution": "문서 문장 패턴을 규칙으로 살펴보고 검토 질문, 원문 인용, 행 번호를 제안하며 결과를 Markdown으로 내보낸다.",
+    "features": [
+      "모호한 표현 및 완료 조건 질문",
+      "빈 상태·실패 복구·권한·저장·한도·접근성 검토",
+      "일부 상충 문장 패턴 확인",
+      "원문 행 번호와 Markdown 내보내기",
+      "브라우저 내 초안 저장, 외부 전송 없음"
+    ],
+    "ai_features": [],
+    "technology_stack": {
+      "frontend": [
+        "HTML",
+        "CSS",
+        "Vanilla JavaScript"
+      ],
+      "backend": [
+        "정적 파일"
+      ],
+      "storage": [
+        "localStorage"
+      ],
+      "export": [
+        "Clipboard API",
+        "Markdown"
+      ]
+    },
+    "expected_effect": "초기 기획 검토를 빠르게 시작하고 구현 전에 팀이 결정할 질문을 명시할 수 있다.",
+    "link": "projects/spec-gap/index.html",
+    "portfolio_notes": {
+      "why": "정상 흐름에 비해 예외 상황과 모호한 완료 기준은 검토자의 기억에 의존하기 쉬워 기획 초안 단계의 검토 질문을 모으는 도구를 만들었다.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "Vanilla JavaScript",
+        "localStorage",
+        "Clipboard API"
+      ],
+      "troubleshooting": [
+        {
+          "problem": "규칙 도구가 누락을 확정 판정하는 것처럼 보일 수 있다.",
+          "fix": "결과를 결함이 아닌 확인 질문으로 제안하고 누락이 없다는 보장이 아님을 명시했다."
+        },
+        {
+          "problem": "문제 제안만 표시하면 원문을 다시 찾아야 한다.",
+          "fix": "근거 문장과 행 번호를 결과에 붙여 검토자가 원문 맥락을 빠르게 확인하게 했다."
+        },
+        {
+          "problem": "한국어에 JavaScript 단어 경계 정규식을 적용하면 한글 표현이 매치되지 않을 수 있다.",
+          "fix": "한국어 모호 표현에는 Unicode 단어 경계에 의존하지 않는 패턴을 적용하고 결과 화면에서 샘플을 확인했다."
+        }
+      ]
+    },
+    "limitations": "문장 패턴 기반 초안이므로 오탐과 누락이 있을 수 있으며 도메인 맥락이나 규정 준수 여부를 판정하지 않는다."
   }
 ]

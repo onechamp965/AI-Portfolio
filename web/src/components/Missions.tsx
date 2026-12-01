@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, ClipboardCheck, Home, MoonStar, Music2 } from "lucide-react";
+import { ArrowUpRight, ClipboardCheck, Home, MoonStar, Music2, ScanSearch } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Missions() {
@@ -49,6 +49,20 @@ export default function Missions() {
     },
     {
       id: "04",
+      title: "Spec Gap",
+      subtitle: language === "ko" ? "요구사항 누락 탐지기" : "Requirements gap reviewer",
+      description: language === "ko"
+        ? "기획 초안의 모호한 표현과 누락된 사용자 상태를 원문 근거와 확인 질문으로 정리합니다."
+        : "Surface ambiguous wording and missing user states with source evidence and review questions.",
+      stack: ["HTML", "CSS", "JavaScript", "localStorage"],
+      features: language === "ko"
+        ? ["모호한 표현과 완료 조건 점검", "예외·권한·저장·접근성 질문", "원문 행 번호와 Markdown 내보내기"]
+        : ["Check ambiguous terms and acceptance criteria", "Review edge cases, access, persistence, and accessibility", "Source line references and Markdown export"],
+      href: "./portfolio-projects/spec-gap/index.html",
+      icon: <ScanSearch className="w-5 h-5" />,
+    },
+    {
+      id: "05",
       title: "Last Light",
       subtitle: language === "ko" ? "다섯 밤의 생존 게임" : "A five-night survival game",
       description: language === "ko"
@@ -73,7 +87,7 @@ export default function Missions() {
           </h2>
           <div className="flex-1 h-[1px] bg-gradient-to-r from-[#00D9FF]/20 to-transparent ml-4" />
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
           {projects.map((project) => (
             <article key={project.id} className="p-6 sm:p-7 glass bg-[#062A3A]/15 border border-slate-800/80 rounded-2xl flex flex-col">
               <div className="flex items-start justify-between gap-4 mb-6">
